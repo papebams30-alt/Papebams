@@ -1,0 +1,33 @@
+{
+  "name": "cowork-session-fixer",
+  "version": "1.0.0",
+  "description": "Fixes the 'RPC error: process with name already running' bug in Claude Cowork by detecting and clearing orphaned session processes. Works on Windows and macOS.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "keywords": [
+    "cowork",
+    "fix",
+    "session",
+    "RPC error",
+    "orphaned process",
+    "stuck session",
+    "process already running"
+  ],
+  "sosa": {
+    "compliant": true,
+    "level": 1,
+    "impact": "low",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "whitepaper": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/sosa-whitepaper.pdf",
+    "pillars": {
+      "supervised": "Fully autonomous — local diagnostic and repair",
+      "orchestrated": "Pattern-matched error detection with structured fix steps",
+      "secured": "Local filesystem only, no external access",
+      "agents": "R=session-recovery, T=local-files+bash, M=error-patterns, P=detect-diagnose-fix"
+    }
+  }
+}
