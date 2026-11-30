@@ -1,0 +1,26 @@
+{
+  "name": "apify-scraper",
+  "displayName": "MSApps Apify Scraper",
+  "version": "0.1.0",
+  "description": "Full Apify web scraping platform integration — run Actors, manage datasets, key-value stores, schedules, webhooks, and tasks directly from Claude.",
+  "author": {
+    "name": "MSApps",
+    "email": "michal@msapps.mobi",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/apify-scraper#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "apify",
+    "scraping",
+    "web-scraping",
+    "actors",
+    "datasets",
+    "automation",
+    "sosa-agents"
+  ]
+}

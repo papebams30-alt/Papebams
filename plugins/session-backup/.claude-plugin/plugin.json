@@ -1,0 +1,27 @@
+{
+  "name": "session-backup",
+  "displayName": "MSApps Session Backup",
+  "version": "0.4.0",
+  "description": "Automated daily backups of Cowork skills, scheduled tasks, plugins, and configs to Google Drive. Supports multi-account merge and split uploads for large backups.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/session-backup#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "backup",
+    "session",
+    "skills",
+    "google-drive",
+    "automation",
+    "scheduled",
+    "cowork",
+    "sosa-agents"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-mcp",
+  "displayName": "MSApps WhatsApp MCP",
+  "version": "0.2.3",
+  "description": "Connect Claude to WhatsApp — search messages, read conversations, send texts and media, and manage business outreach. Works in any language.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/whatsapp-mcp#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "messaging",
+    "outreach",
+    "crm",
+    "chat",
+    "business",
+    "follow-up",
+    "sosa-agents"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "notion-memory",
+  "displayName": "notion-memory",
+  "version": "2.0.1",
+  "description": "Long-term memory for Claude across sessions via Notion — plus the 4 official Anthropic Notion skills (knowledge-capture, meeting-intelligence, research-documentation, spec-to-implementation) bundled in",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/notion-memory#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "notion",
+    "memory",
+    "context",
+    "preferences",
+    "sessions",
+    "sosa-agents",
+    "knowledge-capture",
+    "meeting-intelligence",
+    "research",
+    "specs",
+    "anthropic-skills"
+  ]
+}
