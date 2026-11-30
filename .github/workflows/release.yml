@@ -1,0 +1,225 @@
+name: Plugin Release
+
+# Triggers on every push to main — detects which plugins changed,
+# bumps their patch version, packages them, and creates GitHub releases.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+
+permissions:
+  contents: write  # needed to push version bump commit and create releases
+
+jobs:
+  # ── Job 1: Detect which plugins changed ─────────────────────────
+  detect:
+    name: Detect Changed Plugins
+    runs-on: ubuntu-latest
+    outputs:
+      plugins: ${{ steps.detect.outputs.plugins }}
+      has_changes: ${{ steps.detect.outputs.has_changes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # need parent commit for diff
+
+      - name: Detect changed plugins
+        id: detect
+        run: |
+          chmod +x scripts/detect-changed-plugins.sh
+          CHANGED=$(bash scripts/detect-changed-plugins.sh ${{ github.event.before }} ${{ github.sha }} || true)
+
+          if [[ -z "$CHANGED" ]]; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "plugins=[]" >> $GITHUB_OUTPUT
+            echo "No plugin changes detected"
+          else
+            # Build JSON array for matrix strategy
+            JSON=$(echo "$CHANGED" | python3 -c "import sys,json; lines=[l.strip() for l in sys.stdin if l.strip()]; print(json.dumps(lines))")
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "plugins=$JSON" >> $GITHUB_OUTPUT
+            echo "Changed plugins: $CHANGED"
+          fi
+
+  # ── Job 2: Build, bump version, package, and release ─────────────
+  release:
+    name: Release ${{ matrix.plugin }}
+    runs-on: ubuntu-latest
+    needs: detect
+    if: needs.detect.outputs.has_changes == 'true'
+    # Serialize all plugin releases against main so concurrent matrix cells
+    # (and back-to-back workflow runs) don't race on `git push` of the
+    # version-bump commit. Without this, the first job wins and the rest
+    # fail with non-fast-forward. See incident 2026-04-19 (run 24620806243).
+    concurrency:
+      group: plugin-release-main
+      cancel-in-progress: false
+    strategy:
+      matrix:
+        plugin: ${{ fromJson(needs.detect.outputs.plugins) }}
+      fail-fast: false  # release other plugins even if one fails
+      max-parallel: 1   # defense-in-depth: serialize within a single run too
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # ── Validate plugin structure ──────────────────────────────
+      - name: Validate plugin structure
+        run: |
+          PLUGIN="${{ matrix.plugin }}"
+          echo "Validating $PLUGIN..."
+
+          if [[ ! -d "plugins/$PLUGIN/.claude-plugin" ]]; then
+            echo "::error::Missing .claude-plugin/ in plugins/$PLUGIN — skipping"
+            exit 1
+          fi
+
+          if [[ ! -f "plugins/$PLUGIN/.claude-plugin/plugin.json" ]]; then
+            echo "::error::Missing plugin.json in plugins/$PLUGIN/.claude-plugin"
+            exit 1
+          fi
+
+          echo "✓ Plugin structure valid"
+
+      # ── Bump patch version ─────────────────────────────────────
+      # Modifies plugin.json in place. NOT committed yet — we package and
+      # generate notes against the uncommitted bump first so any failure
+      # there can be discarded cleanly without leaving a bump commit on
+      # main that has no matching tag or .plugin artifact.
+      - name: Bump version
+        id: bump
+        run: |
+          chmod +x scripts/bump-version.sh
+          bash scripts/bump-version.sh ${{ matrix.plugin }} patch
+
+      # ── Package the plugin ─────────────────────────────────────
+      # Runs BEFORE the git push so a packaging failure doesn't leave
+      # a version bump on main with no matching release.
+      - name: Package plugin
+        id: package
+        run: |
+          chmod +x scripts/package-plugin.sh
+          bash scripts/package-plugin.sh ${{ matrix.plugin }} dist
+
+      # ── Generate release notes ─────────────────────────────────
+      - name: Generate release notes
+        id: notes
+        run: |
+          PLUGIN="${{ matrix.plugin }}"
+          VERSION="${{ steps.bump.outputs.new_version }}"
+          OLD_VERSION="${{ steps.bump.outputs.old_version }}"
+
+          # Get commits that touched this plugin since last version tag
+          TAG="$PLUGIN-v$OLD_VERSION"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            COMMITS=$(git log "$TAG"..HEAD --oneline -- "plugins/$PLUGIN/" 2>/dev/null | head -20)
+          else
+            COMMITS=$(git log --oneline -10 -- "plugins/$PLUGIN/" 2>/dev/null)
+          fi
+
+          DESCRIPTION=$(python3 -c "import json; d=json.load(open('plugins/$PLUGIN/.claude-plugin/plugin.json')); print(d.get('description',''))" 2>/dev/null || echo "")
+
+          # Build body in shell (avoids multiline YAML that breaks block indentation)
+          {
+            echo "## $PLUGIN v$VERSION"
+            echo ""
+            echo "$DESCRIPTION"
+            echo ""
+            echo "### Changes since v$OLD_VERSION"
+            echo '```'
+            echo "${COMMITS:-No commit history found}"
+            echo '```'
+            echo ""
+            echo "### Installation"
+            echo "Add this plugin in Claude Desktop → Settings → Plugins → Marketplaces → \`MSApps-Mobile/claude-plugins\`"
+            echo ""
+            echo "Or install the \`.plugin\` file directly for offline use."
+          } > /tmp/release_notes.md
+          echo "notes_file=/tmp/release_notes.md" >> $GITHUB_OUTPUT
+
+      # ── Commit version bump ────────────────────────────────────
+      # Runs AFTER packaging + notes succeed, so a failure up to this
+      # point leaves no commit on main (the dirty plugin.json gets
+      # discarded with the runner). Even with the job-level concurrency
+      # gate, a human push to main could land between our checkout and
+      # our push; rebase-retry keeps the release robust.
+      - name: Commit version bump
+        run: |
+          PLUGIN="${{ matrix.plugin }}"
+          NEW_VERSION="${{ steps.bump.outputs.new_version }}"
+          git add "plugins/$PLUGIN/.claude-plugin/plugin.json"
+          git commit -m "chore(release): bump $PLUGIN to v$NEW_VERSION [skip ci]"
+
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "✓ push succeeded on attempt $attempt"
+              break
+            fi
+            echo "push attempt $attempt rejected — rebasing onto latest main and retrying..."
+            git pull --rebase origin main
+            if [[ $attempt -eq 5 ]]; then
+              echo "::error::git push failed after 5 attempts"
+              exit 1
+            fi
+            sleep $((attempt * 2))
+          done
+
+      # ── Create GitHub Release ──────────────────────────────────
+      # Last step that mutates remote state. Creates the tag on the bump
+      # commit we just pushed and uploads the .plugin artifact.
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ matrix.plugin }}-v${{ steps.bump.outputs.new_version }}
+          name: "${{ matrix.plugin }} v${{ steps.bump.outputs.new_version }}"
+          body_path: ${{ steps.notes.outputs.notes_file }}
+          files: dist/${{ matrix.plugin }}-${{ steps.bump.outputs.new_version }}.plugin
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Success summary
+        if: success()
+        run: |
+          echo "### ✅ Released ${{ matrix.plugin }} v${{ steps.bump.outputs.new_version }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Previous version:** ${{ steps.bump.outputs.old_version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **New version:** ${{ steps.bump.outputs.new_version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Package:** \`${{ matrix.plugin }}-${{ steps.bump.outputs.new_version }}.plugin\`" >> $GITHUB_STEP_SUMMARY
+
+      # Prints a ready-to-paste recovery command when any prior step failed.
+      # Cuts MTTR and makes the failure mode self-documenting on every run.
+      - name: Failure summary
+        if: failure()
+        run: |
+          PLUGIN="${{ matrix.plugin }}"
+          NEW_VERSION="${{ steps.bump.outputs.new_version }}"
+          echo "### ❌ Release failed for $PLUGIN" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Retrigger the release:** push any trivial change inside \`plugins/$PLUGIN/\`." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo '```bash' >> $GITHUB_STEP_SUMMARY
+          echo "git checkout main && git pull" >> $GITHUB_STEP_SUMMARY
+          echo "echo '' >> plugins/$PLUGIN/README.md" >> $GITHUB_STEP_SUMMARY
+          echo "git commit -am 'chore: retrigger release for $PLUGIN'" >> $GITHUB_STEP_SUMMARY
+          echo "git push origin main" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [[ -n "$NEW_VERSION" ]]; then
+            echo "**If the bump commit landed but the tag/release didn't:**" >> $GITHUB_STEP_SUMMARY
+            echo '```bash' >> $GITHUB_STEP_SUMMARY
+            echo "git tag $PLUGIN-v$NEW_VERSION" >> $GITHUB_STEP_SUMMARY
+            echo "git push origin $PLUGIN-v$NEW_VERSION" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          fi
