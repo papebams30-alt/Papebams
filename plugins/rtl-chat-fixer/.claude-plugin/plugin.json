@@ -1,0 +1,28 @@
+{
+  "name": "rtl-chat-fixer",
+  "displayName": "rtl-chat-fixer",
+  "version": "0.2.3",
+  "description": "Fixes jumbled RTL text in Cowork/Claude Desktop chat by teaching Claude how to structure mixed-direction responses for Hebrew, Arabic, Persian, Urdu and other RTL languages.",
+  "author": {
+    "name": "Michal Shatz",
+    "email": "michal@msapps.mobi",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/rtl-chat-fixer#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "rtl",
+    "hebrew",
+    "arabic",
+    "persian",
+    "urdu",
+    "bidi",
+    "bidirectional",
+    "chat-formatting",
+    "sosa-agents"
+  ]
+}
