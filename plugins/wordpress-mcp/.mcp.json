@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wordpress": {
+      "type": "http",
+      "url": "${user_config.wp_mcp_url}",
+      "headers": {
+        "Authorization": "Basic ${user_config.wp_mcp_auth}"
+      }
+    }
+  }
+}
