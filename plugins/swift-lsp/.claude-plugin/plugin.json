@@ -1,0 +1,30 @@
+{
+  "name": "swift-lsp",
+  "displayName": "swift-lsp",
+  "version": "1.0.1",
+  "description": "Real-time Swift code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via SourceKit-LSP.",
+  "author": {
+    "name": "MSApps",
+    "email": "michal@msapps.mobi",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/swift-lsp#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "lsp",
+    "ios",
+    "macos",
+    "xcode",
+    "sourcekit",
+    "code-intelligence",
+    "diagnostics",
+    "sosa-agents"
+  ],
+  "lspServers": "./.lsp.json"
+}
