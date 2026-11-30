@@ -1,0 +1,13 @@
+{
+  "name": "youtube-transcriber",
+  "version": "1.1.0",
+  "description": "Transcribe YouTube videos and playlists using browser-based caption extraction — free, no API key needed",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "license": "MIT",
+  "keywords": ["youtube", "transcribe", "captions", "subtitles", "video", "education", "playlist"],
+  "platforms": ["claude-code", "cowork"]
+}
