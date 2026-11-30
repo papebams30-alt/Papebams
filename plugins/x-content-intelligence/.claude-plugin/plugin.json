@@ -1,0 +1,43 @@
+{
+  "name": "x-content-intelligence",
+  "displayName": "X Content Intelligence",
+  "version": "0.1.0",
+  "description": "Scrape X (Twitter) for insights, analyze community trends and tone, and generate matching content — posts, replies, and content calendars. Powered by Apify.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://claudeservices.ai"
+  },
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "x",
+    "twitter",
+    "content",
+    "scraping",
+    "insights",
+    "social-media",
+    "apify",
+    "sosa-agents"
+  ],
+  "sosa": {
+    "compliant": true,
+    "level": 2,
+    "impact": "medium",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "whitepaper": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/sosa-whitepaper.pdf",
+    "pillars": {
+      "supervised": "Content review before posting",
+      "orchestrated": "Scrape → analyze → generate → post pipeline",
+      "secured": "Apify Actor for scraping, no direct X API credentials in plugin",
+      "agents": "R=x-content-intelligence, T=Apify+X-API, M=content-analysis, P=scrape-analyze-generate-review"
+    }
+  },
+  "topics": [
+    "sosa-agents"
+  ],
+  "homepage": "https://claudeservices.ai/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/plugins/x-content-intelligence/README.md",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://opsagents.agency/privacy",
+  "termsOfServiceUrl": "https://opsagents.agency/terms"
+}

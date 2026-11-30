@@ -1,0 +1,43 @@
+{
+  "name": "skill-campfire",
+  "displayName": "Skill Campfire",
+  "version": "0.1.0",
+  "description": "Turn your installed Cowork skills into living characters who hang out, joke, argue, and bond around a virtual campfire. Zero config — works with any skill set.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://claudeservices.ai"
+  },
+  "homepage": "https://claudeservices.ai/plugins",
+  "keywords": [
+    "campfire",
+    "skills",
+    "characters",
+    "hangout",
+    "social",
+    "personality",
+    "creative",
+    "fun",
+    "sosa-agents"
+  ],
+  "sosa": {
+    "compliant": true,
+    "level": 1,
+    "impact": "low",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "pillars": {
+      "supervised": "Fully autonomous — social conversation only, no external actions",
+      "orchestrated": "Scans installed skills, generates characters, runs campfire flow",
+      "secured": "No external access, read-only skill scanning, pure conversational output",
+      "agents": "R=skill-scanner, T=none, M=none, P=character-gen-and-conversation"
+    }
+  },
+  "topics": [
+    "sosa-agents"
+  ],
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/plugins/skill-campfire/README.md",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://opsagents.agency/privacy",
+  "termsOfServiceUrl": "https://opsagents.agency/terms"
+}

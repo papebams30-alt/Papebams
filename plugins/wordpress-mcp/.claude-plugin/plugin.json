@@ -1,0 +1,41 @@
+{
+  "name": "wordpress-mcp",
+  "displayName": "WordPress MCP",
+  "version": "0.1.0",
+  "description": "Manage WordPress sites through the WordPress MCP Adapter — content, admin, WooCommerce, and more",
+  "author": {
+    "name": "MSApps",
+    "url": "https://claudeservices.ai"
+  },
+  "keywords": [
+    "wordpress",
+    "cms",
+    "woocommerce",
+    "content-management",
+    "mcp",
+    "sosa-agents"
+  ],
+  "sosa": {
+    "compliant": true,
+    "level": 2,
+    "impact": "high",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "whitepaper": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/sosa-whitepaper.pdf",
+    "pillars": {
+      "supervised": "Confirmation for publish and destructive operations",
+      "orchestrated": "Content CRUD with structured API responses",
+      "secured": "Application password auth via env var, scoped REST API access",
+      "agents": "R=wordpress-management, T=WordPress-REST-API, M=site-content, P=read-modify-publish-verify"
+    }
+  },
+  "topics": [
+    "sosa-agents"
+  ],
+  "homepage": "https://claudeservices.ai/plugins",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/plugins/wordpress-mcp/README.md",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://opsagents.agency/privacy",
+  "termsOfServiceUrl": "https://opsagents.agency/terms"
+}

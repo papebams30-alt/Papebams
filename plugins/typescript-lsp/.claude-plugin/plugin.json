@@ -1,0 +1,47 @@
+{
+  "name": "typescript-lsp",
+  "displayName": "TypeScript LSP",
+  "version": "1.0.1",
+  "description": "Real-time TypeScript and JavaScript code intelligence for Claude — type errors, go-to-definition, find references, and hover via typescript-language-server.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://claudeservices.ai",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://claudeservices.ai/plugins",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "javascript",
+    "tsx",
+    "jsx",
+    "react",
+    "node",
+    "lsp",
+    "code-intelligence",
+    "diagnostics",
+    "sosa-agents"
+  ],
+  "lspServers": "./.lsp.json",
+  "sosa": {
+    "compliant": true,
+    "level": 1,
+    "impact": "low",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "whitepaper": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/sosa-whitepaper.pdf",
+    "pillars": {
+      "supervised": "Fully autonomous — read-only code analysis, no external calls or side effects",
+      "orchestrated": "LSP protocol handles TypeScript diagnostics, navigation, and hover automatically on file changes",
+      "secured": "Not sandboxed: the server runs the project's own node_modules/typescript and tsconfig plugins; use on trusted projects only",
+      "agents": "R=typescript-code-intelligence, T=typescript-language-server, M=none, P=analyze-on-edit"
+    }
+  },
+  "topics": [
+    "sosa-agents"
+  ],
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/plugins/typescript-lsp/README.md",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://opsagents.agency/privacy",
+  "termsOfServiceUrl": "https://opsagents.agency/terms"
+}

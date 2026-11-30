@@ -1,0 +1,42 @@
+{
+  "name": "apify-scraper",
+  "displayName": "Apify Scraper",
+  "version": "0.1.0",
+  "description": "Full Apify web scraping platform integration — run Actors, manage datasets, key-value stores, schedules, webhooks, and tasks directly from Claude.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://claudeservices.ai"
+  },
+  "keywords": [
+    "apify",
+    "scraping",
+    "web-scraping",
+    "actors",
+    "datasets",
+    "automation",
+    "sosa-agents"
+  ],
+  "sosa": {
+    "compliant": true,
+    "level": 3,
+    "impact": "high",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "whitepaper": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/sosa-whitepaper.pdf",
+    "pillars": {
+      "supervised": "Human approval for Actor runs with external effects",
+      "orchestrated": "Structured dataset outputs, webhook coordination",
+      "secured": "API token via env var, Zod input validation, pinned versions",
+      "agents": "R=web-scraping, T=Apify API, M=datasets/KV stores, P=Actor-based execution"
+    }
+  },
+  "topics": [
+    "sosa-agents"
+  ],
+  "homepage": "https://claudeservices.ai/plugins",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/plugins/apify-scraper/README.md",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://opsagents.agency/privacy",
+  "termsOfServiceUrl": "https://opsagents.agency/terms"
+}
