@@ -1,0 +1,30 @@
+{
+  "name": "mac-agent-hygiene",
+  "displayName": "MSApps Mac Agent Hygiene",
+  "version": "0.1.9",
+  "description": "Keeps a Mac that runs Claude Code agents from filling its disk: a daily LaunchAgent plus an MCP server that clears regenerable caches (Xcode DerivedData, leftover plugin clones, browser-profile caches) and reaps stale git worktrees that are clean and already pushed. Plan first, apply on confirm.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://claudeservices.ai",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://claudeservices.ai/plugins#mac-agent-hygiene",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/mac-agent-hygiene#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mac",
+    "macos",
+    "disk",
+    "cleanup",
+    "worktree",
+    "launchd",
+    "mcp",
+    "claude-code",
+    "agents",
+    "sosa-agents"
+  ]
+}

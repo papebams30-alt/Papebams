@@ -1,0 +1,27 @@
+{
+  "name": "vm-disk-cleanup",
+  "displayName": "vm-disk-cleanup",
+  "version": "0.1.2",
+  "description": "Prevent and recover from disk-full errors in Cowork session VMs and Claude Code environments. Clears caches, temp files, build artifacts, and node_modules in phased cleanup.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/vm-disk-cleanup#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "vm",
+    "disk",
+    "cleanup",
+    "cowork",
+    "claude-code",
+    "ENOSPC",
+    "session",
+    "sosa-agents"
+  ]
+}

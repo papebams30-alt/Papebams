@@ -1,0 +1,24 @@
+{
+  "name": "rtl-chat",
+  "displayName": "MSApps RTL Chat",
+  "version": "0.1.1",
+  "description": "Formats Claude's chat replies for Hebrew right-to-left text, so mixed Hebrew and English stays readable in Claude Desktop and Cowork.",
+  "author": {
+    "name": "MSApps",
+    "email": "michal@msapps.mobi",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/rtl-chat#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "hebrew",
+    "rtl",
+    "bidi",
+    "formatting",
+    "msapps"
+  ]
+}
