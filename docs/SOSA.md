@@ -1,0 +1,133 @@
+# SOSA™ — Supervised Orchestrated Secured Agents
+
+**A Methodology for Production-Grade Autonomous AI Operations**
+
+By [Michal Shatz](mailto:michal@msapps.mobi), MSApps Research, March 2026
+
+---
+
+## Overview
+
+SOSA™ (Supervised Orchestrated Secured Agents) is a four-pillar methodology that reconciles agent autonomy with organizational accountability. It provides a formal structure for deploying multi-agent systems that operate continuously, adapt to heterogeneous toolchains, and maintain verifiable compliance with security and governance policies.
+
+All MSApps plugins are built to be **SOSA-compliant**, meaning they implement the four pillars at the plugin level.
+
+> **Read the full whitepaper:** [sosa-whitepaper.pdf](sosa-whitepaper.pdf)
+> **See the live framework page:** [opsagents.agency/sosa](https://opsagents.agency/sosa)
+
+---
+
+## The Four Pillars
+
+### 1. Supervised
+
+Every agent operates under a defined supervision policy. Supervision is graduated: routine, low-impact tasks execute autonomously, while high-stakes actions require explicit human approval.
+
+**How MSApps plugins implement this:**
+- Each plugin declares its **impact level** (low / medium / high) in plugin metadata
+- Low-impact plugins (read-only, local cleanup) operate fully autonomously
+- Medium-impact plugins (sending messages, modifying data) include confirmation checkpoints
+- High-impact plugins (financial operations, bulk outreach) require human approval before execution
+- The **trust gradient** means plugins that consistently succeed earn expanded autonomy over time
+
+### 2. Orchestrated
+
+Agents coordinate through structured registries and a DAG (directed acyclic graph) execution model, not ad-hoc message passing. **Orchestration demands efficiency** — an orchestrated system that wastes resources on redundant work, bloated context, or duplicate components is poorly orchestrated by definition.
+
+**How MSApps plugins implement this:**
+- Plugins declare their **dependencies** (which MCP servers, connectors, or other plugins they require)
+- Plugins use the **Plan → Act → Verify** execution loop
+- Context is shared through structured outputs (JSON, structured reports), not free-text handoffs
+- Scheduled tasks declare temporal dependencies and execution order
+- Plugin outputs feed into downstream workflows through well-defined interfaces
+- **Token efficiency** is enforced as a first-class orchestration concern:
+  - Skill descriptions are kept lean — every word costs tokens across every session
+  - Shared rules and changing data are externalized to structured stores (Notion, config files), not duplicated across skills
+  - Unused MCP connectors and duplicate plugins are eliminated — idle tools waste context budget
+  - Scheduled task frequency matches the actual cadence of change, not an arbitrary interval
+  - The [`token-efficiency-audit`](../plugins/token-efficiency-audit) plugin provides automated auditing and optimization of token usage across the entire system
+- **Platform compliance** is enforced — every plugin must work correctly in both Claude Code (CLI) and Cowork (desktop) environments, declaring supported platforms and handling platform-specific differences gracefully
+
+**Platform compliance is an orchestration requirement:**
+An orchestrated plugin must be compliant with the platforms it runs on. For the SOSA ecosystem, this means every plugin and skill must be **Claude Code compliant** and **Cowork compliant**. A plugin that only works in one environment but fails or degrades in the other is not properly orchestrated — it breaks the coordination contract. Specifically:
+- Plugins must declare their supported platforms in `plugin.json` (`"platforms": ["claude-code", "cowork"]`)
+- Skills must work correctly in both headless (Claude Code CLI) and interactive (Cowork desktop) modes
+- File paths, tool availability, and user interaction patterns differ between platforms — skills must handle both gracefully
+- MCP tools used by the skill must be available or gracefully degradable on both platforms
+- Skills that require platform-specific features (e.g., computer use, Chrome extension) must declare this and provide fallback behavior for the other platform
+
+**Why efficiency is an orchestration concern:**
+A multi-agent system's context window is a shared finite resource. Every token consumed by a bloated skill description, a redundant MCP connector, or a duplicate plugin is a token unavailable for actual work. True orchestration means not just coordinating what agents do, but ensuring the infrastructure that supports them — system prompts, tool definitions, scheduled executions — operates at minimum viable cost. An agent system that wastes 30% of its context window on unused tool definitions is as poorly orchestrated as one with race conditions between concurrent tasks.
+
+### 3. Secured
+
+Security is not a perimeter — it is a property of every layer. The aim is that each agent runs with scoped credentials and clear boundaries, and that its actions can be audited. This is a design principle for plugin authors; it is not a certification or a guarantee about any plugin.
+
+**How MSApps plugins implement this:**
+- Credentials are **never hardcoded** in skill files — they live in local config files or environment variables
+- Each plugin declares its **capability set** (which tools and APIs it can access)
+- Plugin authors are expected to treat external data as untrusted and guard against **prompt injection**; this repository does not scan for it (see [SECURITY.md](../SECURITY.md) for what is and is not checked)
+- Pinning MCP server package versions is recommended practice to limit supply-chain risk; it is not enforced here
+- Logging plugin actions is up to each plugin; there is no repository-wide action log
+- Plugins follow the **principle of least privilege** — they only access what they need
+
+### 4. Agents
+
+SOSA agents are goal-directed autonomous entities defined as a tuple **A = (R, T, M, P)**:
+- **R** — Role specification (domain boundaries, success criteria, escalation triggers)
+- **T** — Tool manifest (authorized APIs, databases, communication channels)
+- **M** — Memory and context store (persistence across execution cycles)
+- **P** — Planning policy (how actions are selected given state and objectives)
+
+**How MSApps plugins implement this:**
+- Each plugin's `SKILL.md` defines the **role specification** (what the plugin does, when it triggers, what it should never do)
+- The `.mcp.json` and connector requirements define the **tool manifest**
+- Plugins that need memory use structured stores (Notion, Google Calendar, local config files)
+- Planning is governed by the skill instructions, which define step-by-step workflows with explicit preconditions and postconditions
+
+---
+
+## The Execution Model: Plan → Act → Verify
+
+Every SOSA-compliant plugin follows a three-phase execution loop:
+
+1. **Plan** — Decompose the objective into a sequence of tool calls, subject to the capability set constraints. Filter out actions that would violate domain boundaries. **Assess resource cost** — if the plan would consume excessive tokens, context, or executions, optimize before proceeding.
+
+2. **Act** — Execute each planned step against real external systems, with every interaction logged. Actions that exceed the impact threshold are paused and escalated.
+
+3. **Verify** — Evaluate the outcome against declared success criteria. Produce a structured evaluation record that feeds into the trust gradient. **Measure efficiency** — compare actual token/resource consumption against expected cost.
+
+---
+
+## SOSA Compliance Levels
+
+| Level | Requirements | Example Plugins |
+|-------|-------------|-----------------|
+| **Level 1 — Basic** | Role spec in SKILL.md, pinned dependencies, no hardcoded secrets | — |
+| **Level 2 — Standard** | Level 1 + prompt injection handling, audit logging, declared capability set, token-efficient skill design | — |
+| **Level 3 — Full** | Level 2 + human approval gates for high-impact actions, structured Plan→Act→Verify loop, trust gradient, system-level efficiency auditing | — |
+
+These levels are the requirements a plugin author declares and aims for. This repository does not verify them: CI checks only that a `SKILL.md` exists, a few secret patterns are absent and token budgets are respected (see [SECURITY.md](../SECURITY.md)). Pinned dependencies, prompt injection handling and audit logging are not checked, and no plugin is certified at any level, so no example plugins are listed.
+
+---
+
+## SOSA Infrastructure Plugins
+
+These plugins enforce SOSA compliance across the system:
+
+| Plugin | Pillar Focus | Purpose |
+|--------|-------------|---------|
+| [`sosa-compliance-checker`](../plugins/sosa-compliance-checker) | All four pillars | Audits all installed plugins and skills against the SOSA checklist, generates compliance reports, and offers to fix gaps |
+| [`token-efficiency-audit`](../plugins/token-efficiency-audit) | Orchestrated (efficiency) | Audits and optimizes token usage across skills, scheduled tasks, plugins, and MCP connectors. Enforces the efficiency dimension of the Orchestrated pillar |
+
+The `sosa-compliance-checker` runs the `token-efficiency-audit` as part of its Orchestrated pillar assessment. Together, they ensure the system is both compliant and efficient.
+
+---
+
+## Reference Implementation
+
+[OpsAgents](https://opsagents.agency) by MSApps is the first commercial implementation of the SOSA framework, operating in production across 18+ agent types. The framework is presented as a live, citable page — with a real production audit-log proof — at **[opsagents.agency/sosa](https://opsagents.agency/sosa)**.
+
+---
+
+© 2026 MSApps Research. All rights reserved.
