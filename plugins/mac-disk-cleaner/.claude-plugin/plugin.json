@@ -1,0 +1,26 @@
+{
+  "name": "mac-disk-cleaner",
+  "displayName": "mac-disk-cleaner",
+  "version": "0.2.5",
+  "description": "Free up disk space on Mac by clearing caches, finding large files, and getting smart storage recommendations. Works in any language.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/mac-disk-cleaner#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "mac",
+    "disk",
+    "cleanup",
+    "cache",
+    "storage",
+    "space",
+    "sosa-agents"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "sosa-compliance-checker",
+  "displayName": "sosa-compliance-checker",
+  "version": "0.2.3",
+  "description": "SOSA™ compliance auditor for Claude plugins, skills, and coding agents. Scans your entire ecosystem against the four SOSA pillars (Supervised, Orchestrated, Secured, Agents) across both enterprise operations and software engineering domains. Includes SOSA for Code governance: graduated supervision levels, trust gradients, Plan-Code-Verify execution model, codebase knowledge models, and adaptive CLAUDE.md institutional memory.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/sosa-compliance-checker#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "sosa",
+    "security",
+    "compliance",
+    "audit",
+    "governance",
+    "agents",
+    "supervision",
+    "coding-agents",
+    "code-review",
+    "trust-gradient",
+    "sdlc"
+  ]
+}
