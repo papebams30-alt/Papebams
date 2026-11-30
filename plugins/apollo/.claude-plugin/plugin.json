@@ -1,0 +1,28 @@
+{
+  "name": "apollo",
+  "displayName": "MSApps Apollo",
+  "version": "0.2.2",
+  "description": "3 pre-built skills that chain multiple Apollo APIs into complete sales workflows — no manual steps, no tab switching. Enrich any contact from a name, email, or LinkedIn URL. Prospect by describing your ICP in plain English and get ranked leads. Find, enrich, and load contacts into a sequence in one shot.",
+  "author": {
+    "name": "Apollo.io",
+    "url": "https://www.apollo.io/",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://www.apollo.io/",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/apollo#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "repository": "https://github.com/apolloio/apollo-mcp-plugin",
+  "license": "MIT",
+  "keywords": [
+    "apollo",
+    "sales",
+    "prospecting",
+    "icp",
+    "enrichment",
+    "sequences",
+    "mcp",
+    "sosa-agents"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "zoho-mail": {
+      "command": "node",
+      "args": [
+        "${user_config.zoho_mail_mcp_path}/dist/index.js"
+      ],
+      "env": {
+        "ZOHO_CLIENT_ID": "${user_config.zoho_client_id}",
+        "ZOHO_CLIENT_SECRET": "${user_config.zoho_client_secret}",
+        "ZOHO_ACCOUNTS": "${user_config.zoho_accounts}"
+      }
+    }
+  }
+}
