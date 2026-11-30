@@ -1,0 +1,25 @@
+{
+  "name": "notion-memory",
+  "displayName": "notion-memory",
+  "version": "2.0.3",
+  "description": "Long-term memory for Claude across sessions, stored in your own Notion workspace: preferences, decisions, project state and session summaries, saved and forgotten when you ask.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/notion-memory#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "notion",
+    "memory",
+    "context",
+    "preferences",
+    "sessions",
+    "sosa-agents"
+  ]
+}
