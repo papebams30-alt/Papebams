@@ -1,0 +1,26 @@
+{
+  "name": "fix-chrome-connection",
+  "displayName": "MSApps Fix Chrome Connection",
+  "version": "0.1.34",
+  "description": "Diagnoses and repairs broken Claude in Chrome MCP connections — most common after switching macOS users. Includes an on-demand fix skill, a quick health check, and a pre-configured daily scheduled task.",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/fix-chrome-connection#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "chrome",
+    "mcp",
+    "connection",
+    "fix",
+    "macos",
+    "extension",
+    "sosa-agents"
+  ]
+}
