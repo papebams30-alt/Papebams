@@ -4,6 +4,7 @@ about: A plugin, skill or command does not behave as its README or SKILL.md says
 title: ''
 labels: bug
 assignees: ''
+
 ---
 
 **Plugin and version**

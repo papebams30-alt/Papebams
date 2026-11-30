@@ -2,8 +2,9 @@
 name: New plugin proposal
 about: Propose a plugin for the marketplace before (or while) you build it
 title: 'Plugin proposal: <name>'
-labels: enhancement, plugin-proposal
+labels: enhancement
 assignees: ''
+
 ---
 
 **What it does**
