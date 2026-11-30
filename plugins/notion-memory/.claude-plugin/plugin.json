@@ -1,0 +1,38 @@
+{
+  "name": "notion-memory",
+  "description": "Long-term memory for Claude \u2014 remembers preferences, decisions, and project context across sessions using Notion",
+  "version": "1.1.0",
+  "author": {
+    "name": "MSApps",
+    "url": "https://msapps.mobi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "notion",
+    "memory",
+    "context",
+    "preferences",
+    "sessions",
+    "sosa-agents"
+  ],
+  "platforms": [
+    "claude-code",
+    "cowork"
+  ],
+  "sosa": {
+    "compliant": true,
+    "level": 2,
+    "impact": "medium",
+    "methodology": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/SOSA.md",
+    "whitepaper": "https://github.com/MSApps-Mobile/claude-plugins/blob/main/docs/sosa-whitepaper.pdf",
+    "pillars": {
+      "supervised": "User controls what gets stored",
+      "orchestrated": "Structured memory pages with cross-session retrieval",
+      "secured": "Notion OAuth connector, scoped page access",
+      "agents": "R=long-term-memory, T=Notion-API, M=Notion-pages, P=store-retrieve-update"
+    }
+  },
+  "topics": [
+    "sosa-agents"
+  ]
+}
