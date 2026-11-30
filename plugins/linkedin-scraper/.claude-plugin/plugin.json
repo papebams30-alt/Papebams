@@ -1,0 +1,28 @@
+{
+  "name": "linkedin-scraper",
+  "displayName": "MSApps LinkedIn Scraper",
+  "version": "0.2.1",
+  "description": "Scrape LinkedIn profiles and company pages using Apify actors — extract professional data, work history, and company info without manual browsing.",
+  "author": {
+    "name": "MSApps-Mobile",
+    "email": "michal@msapps.mobi",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/linkedin-scraper",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/linkedin-scraper#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "repository": "https://github.com/MSApps-Mobile/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "linkedin",
+    "scraper",
+    "apify",
+    "sales",
+    "leads",
+    "profiles",
+    "prospecting",
+    "sosa-agents"
+  ]
+}

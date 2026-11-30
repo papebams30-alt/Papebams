@@ -1,0 +1,24 @@
+{
+  "name": "google-drive-upload",
+  "displayName": "MSApps Google Drive Upload",
+  "version": "1.2.3",
+  "description": "Upload files from Claude directly to Google Drive — completely free, unlimited uploads",
+  "author": {
+    "name": "MSApps-Mobile",
+    "url": "https://msapps.mobi",
+    "email": "michal@msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/google-drive-upload#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "google-drive",
+    "upload",
+    "files",
+    "productivity",
+    "sosa-agents"
+  ]
+}
