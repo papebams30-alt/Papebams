@@ -1,0 +1,25 @@
+{
+  "name": "wordpress-mcp",
+  "displayName": "wordpress-mcp",
+  "version": "0.1.1",
+  "description": "Manage WordPress sites through the WordPress MCP Adapter — content, admin, WooCommerce, and more",
+  "author": {
+    "name": "MSApps",
+    "email": "michal@msapps.mobi",
+    "url": "https://msapps.mobi"
+  },
+  "homepage": "https://msapps.mobi/plugins",
+  "documentationUrl": "https://github.com/MSApps-Mobile/claude-plugins/tree/main/plugins/wordpress-mcp#readme",
+  "supportUrl": "https://github.com/MSApps-Mobile/claude-plugins/issues",
+  "privacyPolicyUrl": "https://msapps.mobi/privacy",
+  "termsOfServiceUrl": "https://msapps.mobi/terms",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "cms",
+    "woocommerce",
+    "content-management",
+    "mcp",
+    "sosa-agents"
+  ]
+}
